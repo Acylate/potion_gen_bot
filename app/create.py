@@ -12,8 +12,8 @@ async def set_commands():
     await bot.set_my_commands(commands, BotCommandScopeDefault())
 
 session = AiohttpSession(proxy=f"http://{Config.PROXY_USER}:{Config.PROXY_PASSWORD}@{Config.PROXY_HOST}:{Config.PROXY_PORT}")
-bot = Bot(token=Config.TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+bot = Bot(token=Config.TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML), session=session)
 dp = Dispatcher()
 
 
-#pfp bot (BotFather), description (BotFather), just some touches to the text (code)
+#кнопка для создания нового зелья после окончания создание одного зелья

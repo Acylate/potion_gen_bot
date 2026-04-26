@@ -56,7 +56,10 @@ class PotionGenerator:
                 raise ValueError(f"Effect level should be from 1 to 128, yours is: {level}")
             
             effect_id = self._get_effect_id(effect_name)
-            duration_ticks = duration * 20 if duration is not None else -1
+            if duration == -1:
+                duration_ticks = -1
+            else:
+                duration_ticks = duration * 20 if duration is not None else -1
             if no_particle:
                 effect_str = f"{{Id:{effect_id},Amplifier:{level-1},Duration:{duration_ticks},ShowParticles:0b}}"
             else:
